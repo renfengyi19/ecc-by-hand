@@ -1,11 +1,12 @@
 import { expect, test } from '@playwright/test';
-import { workOut } from './work-out.js';
+import { makeKeys, workOut } from './work-out.js';
 
 const decrypt = (page) => page.getByRole('button', { name: 'Decrypt', exact: true }).click();
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: '(mod 97)' }).click();
+  await makeKeys(page);
   await page.getByRole('group', { name: 'Digit to encrypt' }).getByText('7').click();
   await page.locator('#encrypt').getByRole('button', { name: 'Suggest one' }).click();
   await page.locator('#encrypt').getByRole('button', { name: 'Check it' }).click();
