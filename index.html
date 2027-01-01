@@ -45,7 +45,9 @@
           <div class="row">
             <b id="secret-value"></b>
             <input id="secret" type="range" />
-            <button type="button" id="secret-random" class="primary">Pick one at random</button>
+            <button type="button" id="secret-random" disabled class="primary">
+              Pick one at random
+            </button>
           </div>
           <p>Move it slowly and watch Q jump around. That is what makes d hard to guess from Q.</p>
         </div>
@@ -73,7 +75,7 @@
           Now be somebody who wants to send you a secret digit. They only need your public key.
         </p>
         <div id="digits" class="choices" role="group" aria-label="Digit to encrypt"></div>
-        <p class="row"><button type="button" id="random-digit">Pick one for me</button></p>
+        <p class="row"><button type="button" id="random-digit" disabled>Pick one for me</button></p>
         <p class="locked" id="encrypt-locked">Pick a digit to see how it is encrypted.</p>
         <div class="work" id="encrypt-work" hidden>
           <div class="slider">
