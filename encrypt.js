@@ -1,12 +1,12 @@
 import { hide } from './ecc.js';
 import { multiplySteps } from './multiply-steps.js';
-import { $, choices, random, slider, step, sum } from './page.js';
+import { $, choices, goTo, random, slider, step, sum } from './page.js';
 import { drawPlot, show } from './plot.js';
 
 const DIGITS = Array.from({ length: 10 }, (_, digit) => digit);
 
 /** Part 2: hide a digit using the public key. Calls onChange with what was sent, or null. */
-export function startEncrypt({ onChange }) {
+export function startEncrypt({ onChange, onDeliver }) {
   let keys = null;
   let digit = null;
   const once = slider('once', update);
@@ -17,6 +17,10 @@ export function startEncrypt({ onChange }) {
   };
   const mark = choices($('digits'), DIGITS, choose);
   $('random-digit').addEventListener('click', () => choose(random(DIGITS)));
+  $('deliver').addEventListener('click', () => {
+    goTo($('decrypt'));
+    onDeliver();
+  });
 
   function update() {
     mark(digit);
