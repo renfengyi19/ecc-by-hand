@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Make an elliptic-curve key pair on a small curve, then encrypt and decrypt a digit with every step shown."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M14 1C9 5 9 6 6 5S1 6 1 8s2 4 5 3 3 0 8 4' fill='none' stroke='%23b78cff' stroke-width='2.2'/></svg>"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="main.js"></script>
+    <title>Elliptic curves by hand</title>
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <h1>Elliptic curves by hand</h1>
+        <p>
+          Hop between the points of a small curve to make a key pair, hide a digit with it, and get
+          it back. Every calculation is shown.
+        </p>
+        <nav aria-label="Parts">
+          <a href="#keys"><b>1</b> Make keys</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section id="keys">
+        <h2><span>1</span> Make your keys</h2>
+        <p class="intro">
+          Pick a curve. Its points are the pairs of whole numbers (x, y) that fit the equation, and
+          two points can be added to get a third.
+        </p>
+        <div id="curves" class="choices" role="group" aria-label="Curve"></div>
+        <div class="slider">
+          <label for="secret">Your private number d</label>
+          <div class="row">
+            <b id="secret-value"></b>
+            <input id="secret" type="range" />
+            <button type="button" id="secret-random" class="primary">Pick one at random</button>
+          </div>
+          <p>Move it slowly and watch Q jump around. That is what makes d hard to guess from Q.</p>
+        </div>
+        <svg id="key-plot" class="plot"></svg>
+        <p class="caption">The dashed line follows the doubling: G, 2G, 4G and so on.</p>
+        <ol id="key-steps" class="steps"></ol>
+        <div class="keys">
+          <div class="key public">
+            <h3>Public key</h3>
+            <p class="value" id="public-key"></p>
+            <p>Give it to everybody, along with the curve and G.</p>
+          </div>
+          <div class="key private">
+            <h3>Private key</h3>
+            <p class="value" id="private-key"></p>
+            <p>Keep it to yourself.</p>
+          </div>
+        </div>
+        <p id="guess-note"></p>
+      </section>
+
+      <aside>
+        <h2>How is this different from the real thing?</h2>
+        <ul>
+          <li>
+            <b>The size of the curve.</b> Here, anyone can try every d until one gives Q. The curves
+            that protect websites have about as many points as a number with 77 digits.
+          </li>
+          <li>
+            <b>How the message is hidden.</b> Real systems such as ECIES also agree on a shared
+            point S. They turn it into a key for a cipher such as AES, which hides messages of any
+            length and detects tampering. Adding the x of S to a digit is a simple stand-in for
+            that.
+          </li>
+        </ul>
+      </aside>
+    </main>
+
+    <footer>
+      <a href="https://renfengyi19.github.io/">Fengyi Ren</a>
+      <a href="https://github.com/renfengyi19/ecc-by-hand">Source</a>
+    </footer>
+  </body>
+</html>
