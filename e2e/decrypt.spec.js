@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { workOut } from './work-out.js';
 
 const decrypt = (page) => page.getByRole('button', { name: 'Decrypt', exact: true }).click();
 
@@ -6,11 +7,16 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: '(mod 97)' }).click();
   await page.getByRole('group', { name: 'Digit to encrypt' }).getByText('7').click();
+  await page.locator('#encrypt').getByRole('button', { name: 'Suggest one' }).click();
+  await page.locator('#encrypt').getByRole('button', { name: 'Check it' }).click();
+  await workOut(page, 'encrypt');
 });
 
 test('the received message can be taken along and decrypted', async ({ page }) => {
   await page.getByRole('button', { name: 'Take both to the decrypt part' }).click();
   await decrypt(page);
+  await expect(page.locator('#decrypted')).toBeHidden();
+  await workOut(page, 'decrypt');
   await expect(page.locator('#decrypted')).toHaveText('7');
   await expect(page.locator('#decrypt-note')).toHaveText('That is the digit you encrypted.');
 });
@@ -20,6 +26,8 @@ test('mistakes are explained, and a changed digit gives a different answer', asy
   const hidden = page.getByLabel('Encrypted digit');
   await hidden.fill(String((Number(await hidden.inputValue()) + 1) % 10));
   await decrypt(page);
+  await expect(page.locator('#decrypted')).toBeHidden();
+  await workOut(page, 'decrypt');
   await expect(page.locator('#decrypted')).toHaveText('8');
   await expect(page.locator('#decrypt-note')).toContainText('not the message you received');
 
@@ -33,6 +41,7 @@ test('mistakes are explained, and a changed digit gives a different answer', asy
 test('changing the key clears the old result', async ({ page }) => {
   await page.getByRole('button', { name: 'Use what I received' }).click();
   await decrypt(page);
+  await workOut(page, 'decrypt');
   await expect(page.locator('#decrypted')).toBeVisible();
   await page.getByRole('button', { name: '(mod 17)' }).click();
   await expect(page.locator('#decrypted')).toBeHidden();
