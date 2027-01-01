@@ -72,10 +72,6 @@ button {
 button:hover {
   background: var(--tint);
 }
-button:disabled {
-  opacity: 0.45;
-  cursor: default;
-}
 .primary {
   font-weight: 600;
   color: var(--on-accent);
@@ -219,7 +215,7 @@ h2 span {
   border-color: var(--accent);
 }
 
-/* The calculation. Steps keep counting through the lists nested inside. */
+/* The calculation. */
 .steps {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -229,12 +225,6 @@ h2 span {
 }
 .steps:empty {
   display: none;
-}
-.steps ol {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.4rem;
-  list-style: none;
 }
 .step {
   display: grid;
@@ -351,22 +341,10 @@ details ul {
   fill: #2fb574;
 }
 
-.slider {
+#key-pair {
   display: grid;
-  gap: 0.4rem;
+  gap: 1.1rem;
 }
-.slider b {
-  display: inline-block;
-  min-width: 2.2em;
-  font: 700 1.4rem var(--heading);
-}
-.slider input {
-  flex: 1 1 14rem;
-  height: 2rem;
-  margin: 0;
-  accent-color: var(--accent);
-}
-
 .keys {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));

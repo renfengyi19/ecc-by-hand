@@ -40,33 +40,29 @@
           two points can be added to get a third.
         </p>
         <div id="curves" class="choices" role="group" aria-label="Curve"></div>
-        <div class="slider">
-          <label for="secret">Your private number d</label>
-          <div class="row">
-            <b id="secret-value"></b>
-            <input id="secret" type="range" />
-            <button type="button" id="secret-random" disabled class="primary">
-              Pick one at random
-            </button>
-          </div>
-          <p>Move it slowly and watch Q jump around. That is what makes d hard to guess from Q.</p>
-        </div>
-        <svg id="key-plot" class="plot"></svg>
-        <p class="caption">The dashed line follows the doubling: G, 2G, 4G and so on.</p>
-        <ol id="key-steps" class="steps"></ol>
-        <div class="keys">
-          <div class="key public">
-            <h3>Public key</h3>
-            <p class="value" id="public-key"></p>
-            <p>Give it to everybody, along with the curve and G.</p>
-          </div>
-          <div class="key private">
-            <h3>Private key</h3>
-            <p class="value" id="private-key"></p>
-            <p>Keep it to yourself.</p>
+        <p class="locked">Pick a curve to see its points.</p>
+        <div class="work" hidden>
+          <svg id="key-plot" class="plot"></svg>
+          <p class="caption" id="route-note">
+            The dashed line follows the doubling: G, 2G, 4G and so on.
+          </p>
+          <ol id="key-steps" class="steps"></ol>
+          <div id="key-pair" hidden>
+            <div class="keys">
+              <div class="key public">
+                <h3>Public key</h3>
+                <p class="value" id="public-key"></p>
+                <p>Give it to everybody, along with the curve and G.</p>
+              </div>
+              <div class="key private">
+                <h3>Private key</h3>
+                <p class="value" id="private-key"></p>
+                <p>Keep it to yourself.</p>
+              </div>
+            </div>
+            <p id="guess-note"></p>
           </div>
         </div>
-        <p id="guess-note"></p>
       </section>
 
       <section id="encrypt">

@@ -7,12 +7,14 @@ calculation is shown on the page.
 
 ## What it shows
 
-1. **Make keys.** Pick one of three curves and a private number d, and see the public point Q = dG
-   worked out by doubling and adding. A plot shows Q jump around as d changes.
-2. **Encrypt.** Pick a digit. A one-time number k gives the point R = kG, which is sent, and the
+1. **Make keys.** Pick one of three curves, enter your own private number d, and work out the public
+   point Q = dG by doubling and adding. A plot shows the way there.
+2. **Encrypt.** Pick a digit. Your one-time number k gives the point R = kG, which is sent, and the
    shared point S = kQ, whose x hides the digit.
 3. **Decrypt.** Take R and the encrypted digit along, or type them yourself. S = dR is the same
    point, so the digit comes back.
+
+Each step shows only its formula until you ask for the answer.
 
 This follows the idea of ECIES, with the cipher replaced by adding a number to a digit. It is for
 learning only: the curves are tiny, so it protects nothing.

@@ -14,6 +14,3 @@ startKeys({
     encrypt.setKeys(keys);
   },
 });
-
-// Buttons that are visible from the start do nothing until now, so they start out disabled.
-for (const button of document.querySelectorAll('button:disabled')) button.disabled = false;
