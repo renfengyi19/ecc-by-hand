@@ -23,6 +23,7 @@ Plain HTML, CSS and JavaScript, with no libraries and no build step.
 
 - [`ecc.js`](ecc.js): the maths, with no knowledge of the page. Each function returns its working.
 - [`keys.js`](keys.js), [`encrypt.js`](encrypt.js), [`decrypt.js`](decrypt.js): the three parts
+- [`walkthrough.js`](walkthrough.js): steps that show their working only when asked
 - [`multiply-steps.js`](multiply-steps.js): the steps of multiplying a point, which all parts share
 - [`plot.js`](plot.js): the picture of the curve
 - [`page.js`](page.js): helpers for building the page

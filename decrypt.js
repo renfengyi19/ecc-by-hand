@@ -1,7 +1,8 @@
 import { isOnCurve, reveal } from './ecc.js';
 import { multiplySteps, signed } from './multiply-steps.js';
-import { $, step, sum, unlock } from './page.js';
+import { $, sum, unlock } from './page.js';
 import { show } from './plot.js';
+import { focus, walkthrough } from './walkthrough.js';
 
 /** Part 3: recover the digit with the private key. */
 export function startDecrypt() {
@@ -40,34 +41,50 @@ export function startDecrypt() {
 
   function open(R, hidden) {
     const { curve, d } = keys;
-    const S = multiplySteps(d, R, 'R', 'S', curve);
-    const digit = reveal(hidden, S.result);
-    const difference = hidden - S.result.x;
-    const added = digit - difference;
+    let S, digit;
 
-    $('decrypt-steps').innerHTML =
-      step(
-        `Work out the shared point S = dR = ${d}R`,
-        'This is the same point the sender used. They worked out k × Q = k × d × G, and you work ' +
+    const sharePoint = () => {
+      S = multiplySteps(d, R, 'R', 'S', curve);
+      return {
+        title: 'Work out the shared point S',
+        why:
+          'This is the same point the sender used. They worked out k × Q = k × d × G, and you work ' +
           'out d × R = d × k × G.',
-        S.html,
-      ) +
-      step(
-        'Take S away again',
-        `Subtract the x of S, which is ${S.result.x}, from the encrypted digit.` +
-          (added ? ' If that is negative, add tens until it is a digit.' : ''),
-        sum(
-          `m = ${hidden} − ${S.result.x} = ` +
+        question: sum(`S = d × R = ${d} × ${show(R)}`),
+        answer: S.html,
+      };
+    };
+    const takeAway = () => {
+      const { x } = S.result;
+      digit = reveal(hidden, S.result);
+      const difference = hidden - x;
+      const added = digit - difference;
+      return {
+        title: 'Take S away again',
+        why:
+          'Subtract the x of S from the encrypted digit. If that is negative, add tens until it is ' +
+          'a digit.',
+        question: sum('m = (c − x of S) mod 10'),
+        answer: sum(
+          `m = ${hidden} − ${x} = ` +
             (added ? `${signed(difference)}, and ${signed(difference)} + ${added} = ` : '') +
             `<b>${digit}</b>`,
         ),
-      );
+      };
+    };
+    walkthrough($('decrypt-steps'), [sharePoint, takeAway], {
+      onDone: () => finish(R, hidden, digit),
+    });
+  }
+
+  function finish(R, hidden, digit) {
     $('decrypted').textContent = digit;
     const asSent = show(R) === show(sent.R) && hidden === sent.hidden;
     $('decrypt-note').textContent = asSent
       ? 'That is the digit you encrypted.'
       : 'This is not the message you received, so the answer says nothing about your digit.';
     $('decrypt-result').hidden = false;
+    focus($('decrypt-result'));
   }
 
   return {
@@ -79,7 +96,7 @@ export function startDecrypt() {
       for (const input of Object.values(inputs)) input.value = '';
       clear();
       unlock($('decrypt'), sent !== null);
-      $('decrypt-key').textContent = `d = ${keys.d}`;
+      if (keys) $('decrypt-key').textContent = `d = ${keys.d}`;
     },
   };
 }

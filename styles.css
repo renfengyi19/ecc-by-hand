@@ -255,6 +255,20 @@ h2 span {
   max-width: 40rem;
   color: var(--muted);
 }
+.step > button {
+  justify-self: start;
+}
+.working {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+}
+.working:empty {
+  display: none;
+}
+.working p:not(.sum, .problem) {
+  color: var(--muted);
+}
 .sum {
   font-size: 1.05rem;
   font-variant-numeric: tabular-nums;
