@@ -26,6 +26,7 @@
         </p>
         <nav aria-label="Parts">
           <a href="#keys"><b>1</b> Make keys</a>
+          <a href="#encrypt"><b>2</b> Encrypt</a>
         </nav>
       </div>
     </header>
@@ -63,6 +64,34 @@
           </div>
         </div>
         <p id="guess-note"></p>
+      </section>
+
+      <section id="encrypt">
+        <h2><span>2</span> Encrypt a digit</h2>
+        <p class="intro">
+          Now be somebody who wants to send you a secret digit. They only need your public key.
+        </p>
+        <div id="digits" class="choices" role="group" aria-label="Digit to encrypt"></div>
+        <p class="row"><button type="button" id="random-digit">Pick one for me</button></p>
+        <p class="locked" id="encrypt-locked">Pick a digit to see how it is encrypted.</p>
+        <div class="work" id="encrypt-work" hidden>
+          <div class="slider">
+            <label for="once">A secret number k, used for this message only</label>
+            <div class="row">
+              <b id="once-value"></b>
+              <input id="once" type="range" />
+              <button type="button" id="once-random">Another one</button>
+            </div>
+            <p>The same digit looks different each time, because k does.</p>
+          </div>
+          <ol id="encrypt-steps" class="steps"></ol>
+          <svg id="encrypt-plot" class="plot"></svg>
+          <div class="result" role="status">
+            <p>Your encrypted digit is</p>
+            <p class="answer" id="encrypted"></p>
+            <p>and it is sent together with the point <b id="encrypted-point"></b>.</p>
+          </div>
+        </div>
       </section>
 
       <aside>
