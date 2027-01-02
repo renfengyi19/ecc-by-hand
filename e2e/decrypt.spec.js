@@ -39,6 +39,16 @@ test('mistakes are explained, and a changed digit gives a different answer', asy
   await expect(page.locator('#decrypted')).toBeHidden();
 });
 
+test('the encrypted digit must be a single digit', async ({ page }) => {
+  await page.getByRole('button', { name: 'Use what I received' }).click();
+  for (const wrong of ['10', '-1', '']) {
+    await page.getByLabel('Encrypted digit').fill(wrong);
+    await decrypt(page);
+    await expect(page.getByRole('alert')).toHaveText('The encrypted digit must be from 0 to 9.');
+    await expect(page.locator('#decrypt-steps .step')).toHaveCount(0);
+  }
+});
+
 test('changing the key clears the old result', async ({ page }) => {
   await page.getByRole('button', { name: 'Use what I received' }).click();
   await decrypt(page);

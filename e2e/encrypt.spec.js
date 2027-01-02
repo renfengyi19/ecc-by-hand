@@ -29,3 +29,21 @@ test('a digit is hidden behind the shared point, step by step', async ({ page })
   await expect(page.locator('#encrypted')).toBeHidden();
   await expect(page.locator('#decrypt .work')).toBeHidden();
 });
+
+test('a random digit, with suggested numbers, comes back after decrypting', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: '(mod 43)' }).click();
+  await makeKeys(page);
+  await page.locator('#random-digit').click();
+  const digits = page.getByRole('group', { name: 'Digit to encrypt' });
+  const digit = await digits.locator('[aria-pressed="true"]').textContent();
+  expect(digit).toMatch(/^[0-9]$/);
+  const encrypt = page.locator('#encrypt');
+  await encrypt.getByRole('button', { name: 'Suggest one' }).click();
+  await encrypt.getByRole('button', { name: 'Check it' }).click();
+  await workOut(page, 'encrypt');
+  await page.getByRole('button', { name: 'Take both to the decrypt part' }).click();
+  await page.getByRole('button', { name: 'Decrypt', exact: true }).click();
+  await workOut(page, 'decrypt');
+  await expect(page.locator('#decrypted')).toHaveText(digit);
+});
